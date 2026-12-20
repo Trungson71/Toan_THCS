@@ -1,0 +1,177 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User profile information for teachers, students, and administrators.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "role": { "type": "string", "enum": ["teacher", "student", "admin"] },
+        "school": { "type": "string" },
+        "assignedClassIds": { "type": "string" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "name", "role"]
+    },
+    "Classroom": {
+      "title": "Classroom",
+      "description": "Classroom data managed by teachers.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "grade": { "type": "string" },
+        "academicYear": { "type": "string" },
+        "studentCount": { "type": "number" },
+        "homeroomTeacher": { "type": "string" },
+        "teacherId": { "type": "string" }
+      },
+      "required": ["id", "name", "grade"]
+    },
+    "Student": {
+      "title": "Student",
+      "description": "Student record in class roster.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "code": { "type": "string" },
+        "name": { "type": "string" },
+        "classId": { "type": "string" },
+        "gender": { "type": "string", "enum": ["Nam", "Nữ"] },
+        "birthDate": { "type": "string" },
+        "avgMathScore": { "type": "number" }
+      },
+      "required": ["id", "code", "name", "classId"]
+    },
+    "OnlineExam": {
+      "title": "OnlineExam",
+      "description": "Online multiple-choice exam created by teachers with secret answer keys.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "teacherId": { "type": "string" },
+        "title": { "type": "string" },
+        "gradeLevel": { "type": "string" },
+        "classId": { "type": "string" },
+        "className": { "type": "string" },
+        "subject": { "type": "string" },
+        "durationMinutes": { "type": "number" },
+        "totalScore": { "type": "number" },
+        "joinCode": { "type": "string" },
+        "isOpen": { "type": "boolean" },
+        "shuffleQuestions": { "type": "boolean" },
+        "shuffleOptions": { "type": "boolean" },
+        "showScoreImmediately": { "type": "boolean" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "teacherId", "title", "gradeLevel", "joinCode", "isOpen"]
+    },
+    "OnlineAttempt": {
+      "title": "OnlineAttempt",
+      "description": "Student session and submission record for an online exam.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "examId": { "type": "string" },
+        "studentCode": { "type": "string" },
+        "studentName": { "type": "string" },
+        "joinedAt": { "type": "string" },
+        "startedAt": { "type": "string" },
+        "deadlineAt": { "type": "string" },
+        "submittedAt": { "type": "string" },
+        "status": { "type": "string" },
+        "calculatedScore": { "type": "number" },
+        "maxScore": { "type": "number" }
+      },
+      "required": ["id", "examId", "studentCode", "studentName", "status"]
+    },
+    "QuestionBankItem": {
+      "title": "QuestionBankItem",
+      "description": "Item in the math question bank for secondary school.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "gradeLevel": { "type": "string" },
+        "chapter": { "type": "string" },
+        "lesson": { "type": "string" },
+        "prompt": { "type": "string" },
+        "points": { "type": "number" },
+        "level": { "type": "string" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "gradeLevel", "prompt", "level"]
+    },
+    "WrittenExam": {
+      "title": "WrittenExam",
+      "description": "Written and combined math exams with step rubrics.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "gradeLevel": { "type": "string" },
+        "classId": { "type": "string" },
+        "className": { "type": "string" },
+        "subject": { "type": "string" },
+        "durationMinutes": { "type": "number" },
+        "totalScore": { "type": "number" },
+        "status": { "type": "string" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "title", "gradeLevel", "totalScore"]
+    },
+    "StudentSubmission": {
+      "title": "StudentSubmission",
+      "description": "Written student test submission with AI and teacher grading scores.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "examId": { "type": "string" },
+        "studentCode": { "type": "string" },
+        "studentName": { "type": "string" },
+        "className": { "type": "string" },
+        "submissionTime": { "type": "string" },
+        "status": { "type": "string" },
+        "totalAiScore": { "type": "number" },
+        "totalTeacherScore": { "type": "number" },
+        "isTeacherConfirmed": { "type": "boolean" }
+      },
+      "required": ["id", "examId", "studentCode", "studentName", "status"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "UserProfile",
+      "description": "User profiles collection."
+    },
+    "/classes/{classId}": {
+      "schema": "Classroom",
+      "description": "Classrooms collection."
+    },
+    "/students/{studentId}": {
+      "schema": "Student",
+      "description": "Student roster collection."
+    },
+    "/online_exams/{examId}": {
+      "schema": "OnlineExam",
+      "description": "Online exams created by teachers."
+    },
+    "/online_attempts/{attemptId}": {
+      "schema": "OnlineAttempt",
+      "description": "Student online exam attempts and history."
+    },
+    "/question_bank/{questionId}": {
+      "schema": "QuestionBankItem",
+      "description": "Central math question bank collection."
+    },
+    "/written_exams/{examId}": {
+      "schema": "WrittenExam",
+      "description": "Written exams and rubrics."
+    },
+    "/student_submissions/{submissionId}": {
+      "schema": "StudentSubmission",
+      "description": "Student paper submissions and AI grading results."
+    }
+  }
+}

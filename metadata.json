@@ -1,0 +1,6 @@
+{
+  "name": "MathGrade AI - Chấm Bài Thi Toán Bằng AI",
+  "description": "Nền tảng chấm bài kiểm tra Toán THCS tự luận và trắc nghiệm bằng AI với quy trình đối chiếu barem, thẩm định giáo viên và xuất báo cáo.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

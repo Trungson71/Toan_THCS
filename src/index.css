@@ -1,0 +1,130 @@
+@import "tailwindcss";
+
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  /* Hide navigation, toolbars, and buttons when printing */
+  nav,
+  header,
+  .print\:hidden {
+    display: none !important;
+  }
+
+  /* Reset shadows and borders for clean paper printing */
+  .shadow-xl,
+  .shadow-2xl,
+  .shadow-md {
+    box-shadow: none !important;
+  }
+
+  @page {
+    margin: 10mm 12mm;
+    size: A4 portrait;
+  }
+
+  mjx-container,
+  .katex {
+    color: #000000 !important;
+  }
+}
+
+/* ==========================================================================
+   Responsive Math Formula Styling (Desktop, Tablet, Mobile)
+   Optimized for MathJax 3 CHTML & KaTeX engines
+   ========================================================================== */
+
+/* Base font and alignment adjustments */
+mjx-container,
+.katex {
+  max-width: 100%;
+  text-align: left;
+  outline: none;
+  -webkit-text-size-adjust: 100%;
+  box-sizing: border-box;
+}
+
+/* Inline math formula behavior */
+mjx-container:not([display="true"]),
+.katex:not(.katex-display) {
+  display: inline-block;
+  vertical-align: -0.16em;
+  line-height: normal;
+  max-width: 100%;
+  word-break: normal;
+  white-space: normal;
+}
+
+/* Block (Display) math formulas with smooth touch scrolling */
+mjx-container[jax="CHTML"][display="true"],
+.katex-display,
+.math-block-responsive {
+  display: block;
+  text-align: center;
+  margin: 0.5rem auto;
+  overflow-x: auto;
+  overflow-y: hidden;
+  max-width: 100%;
+  padding: 0.25rem 0.15rem;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-x;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(148, 163, 184, 0.45) transparent;
+}
+
+/* Sleek scrollbar for mobile / touch devices */
+mjx-container[jax="CHTML"][display="true"]::-webkit-scrollbar,
+.katex-display::-webkit-scrollbar,
+.math-block-responsive::-webkit-scrollbar {
+  height: 4px;
+}
+
+mjx-container[jax="CHTML"][display="true"]::-webkit-scrollbar-track,
+.katex-display::-webkit-scrollbar-track,
+.math-block-responsive::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+mjx-container[jax="CHTML"][display="true"]::-webkit-scrollbar-thumb,
+.katex-display::-webkit-scrollbar-thumb,
+.math-block-responsive::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.4);
+  border-radius: 4px;
+}
+
+/* Responsive Scaling: Smartphones (< 640px) */
+@media (max-width: 639px) {
+  mjx-container,
+  .katex {
+    font-size: 100% !important;
+  }
+
+  mjx-container[jax="CHTML"][display="true"],
+  .katex-display {
+    margin: 0.35rem auto;
+    padding: 0.15rem 0;
+  }
+}
+
+/* Responsive Scaling: Tablets & Smart Boards (640px - 1024px) */
+@media (min-width: 640px) and (max-width: 1023px) {
+  mjx-container,
+  .katex {
+    font-size: 104% !important;
+  }
+
+  mjx-container[jax="CHTML"][display="true"],
+  .katex-display {
+    margin: 0.5rem auto;
+  }
+}
+
+/* Responsive Scaling: Laptops & Desktops (> 1024px) */
+@media (min-width: 1024px) {
+  mjx-container,
+  .katex {
+    font-size: 106% !important;
+  }
+}

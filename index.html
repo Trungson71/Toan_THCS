@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MathGrade AI - Chấm Bài Thi Toán Bằng AI</title>
+    <meta name="description" content="Nền tảng chấm bài kiểm tra Toán THCS tự luận và trắc nghiệm bằng AI với quy trình đối chiếu barem, thẩm định giáo viên và xuất báo cáo." />
+    <meta property="og:title" content="MathGrade AI - Chấm Bài Thi Toán Bằng AI" />
+    <meta property="og:description" content="Nền tảng chấm bài kiểm tra Toán THCS tự luận và trắc nghiệm bằng AI với quy trình đối chiếu barem, thẩm định giáo viên và xuất báo cáo." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script>
+      // Prevent third-party browser extension injection errors (e.g. overriding read-only window.fetch) from disrupting the app
+      window.addEventListener('error', function (event) {
+        var src = (event && event.filename) || '';
+        var stack = (event && event.error && event.error.stack) || '';
+        if (
+          src.indexOf('chrome-extension://') === 0 ||
+          src.indexOf('moz-extension://') === 0 ||
+          (!src && (stack.indexOf('chrome-extension://') !== -1 || stack.indexOf('moz-extension://') !== -1))
+        ) {
+          event.stopImmediatePropagation();
+          event.preventDefault();
+        }
+      }, true);
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript>
+      <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    </noscript>
+    
+    <!-- MathJax 3 Configuration (Script is lazy-loaded on demand by MathRenderer) -->
+    <script>
+      window.MathJax = {
+        tex: {
+          inlineMath: [['$', '$'], ['\\(', '\\)']],
+          displayMath: [['$$', '$$'], ['\\[', '\\]']],
+          processEscapes: true,
+          processEnvironments: true,
+          packages: {'[+]': ['noerrors', 'noundefined', 'ams']}
+        },
+        chtml: {
+          fontURL: 'https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-modern'
+        },
+        options: {
+          skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+          enableMenu: false
+        },
+        startup: {
+          typeset: false,
+          ready: () => {
+            if (window.MathJax && window.MathJax.startup && window.MathJax.startup.defaultReady) {
+              window.MathJax.startup.defaultReady();
+            }
+            window.dispatchEvent(new CustomEvent('mathjax-ready'));
+          }
+        }
+      };
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+
