@@ -516,7 +516,7 @@ export const OnlineExamTeacherView: React.FC<OnlineExamTeacherViewProps> = ({
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
         {onlineExams.map((exam) => {
           const isSelected = exam.id === selectedExamId;
-          const shareUrl = `${window.location.origin}/?join=${exam.joinCode}`;
+          const shareUrl = `${window.location.origin}${window.location.pathname}?join=${exam.joinCode}`;
 
           return (
             <div
